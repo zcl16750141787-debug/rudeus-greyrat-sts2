@@ -1,0 +1,13 @@
+{
+  "OPTION_RUDEUSGREYRAT_STONE_CANNON_RESEARCH.name": "Refine Stone Cannon",
+  "OPTION_RUDEUSGREYRAT_STONE_CANNON_RESEARCH.description": "Refine one Stone Cannon into Piercing, Explosive, or High-Speed Stone Cannon. Once per run. Keeps its upgrade.",
+  "OPTION_RUDEUSGREYRAT_SPELL_RESEARCH.name": "Refine a Spell",
+  "OPTION_RUDEUSGREYRAT_SPELL_RESEARCH.description": "Refine one Water Ball, Stone Cannon, or Fireball. Once per spell per run. Keeps its upgrade.",
+  "OPTION_RUDEUSGREYRAT_RESEARCH_TREE.name": "Spell Research",
+  "OPTION_RUDEUSGREYRAT_RESEARCH_TREE.description": "Spend research points on bonuses for this run. You have {Points} research points.",
+  "RUDEUSGREYRAT_RESEARCH.Locked": "Locked",
+  "RUDEUSGREYRAT_RESEARCH.Prerequisite": "Prerequisite missing",
+  "RUDEUSGREYRAT_RESEARCH.NotEnough": "Not enough points",
+  "RUDEUSGREYRAT_RESEARCH.Available": "Available",
+  "RUDEUSGREYRAT_RESEARCH.Purchased": "Unlocked"
+}

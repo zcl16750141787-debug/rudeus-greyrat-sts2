@@ -1,0 +1,11 @@
+{
+  "id": "RudeusGreyrat",
+  "name": "Rudeus Greyrat",
+  "description": "Independent character with a persistent mana reserve.",
+  "version": "1.0.0",
+  "has_pck": true,
+  "has_dll": true,
+  "affects_gameplay": true,
+  "min_game_version": "0.111.1",
+  "dependencies": [{ "id": "BaseLib", "min_version": "3.4.8" }]
+}

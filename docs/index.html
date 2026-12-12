@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#131925">
+  <meta name="description" content="鲁迪乌斯角色模组的手机浏览器试玩。体验魔力、元素反应和双魔导铠。">
+  <title>鲁迪乌斯 · 魔术实战试玩</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="battle.js" defer></script>
+</head>
+<body>
+  <main>
+    <header class="intro">
+      <div>
+        <p class="edition">手机网页版试玩</p>
+        <h1>鲁迪乌斯</h1>
+        <p class="subtitle">用魔术和铠装击败训练守卫。</p>
+      </div>
+      <a class="release" href="https://github.com/zcl16750141787-debug/rudeus-greyrat-sts2/releases/tag/v1.0.0">下载 PC 模组</a>
+    </header>
+    <section class="battle" aria-label="战况">
+      <div class="portrait">
+        <img id="portrait" src="art/robe.png" width="360" height="540" alt="青年鲁迪乌斯">
+        <span id="armor">长袍</span>
+      </div>
+      <div class="readout">
+        <div class="enemy"><span>训练守卫</span><span id="round">第 1 回合</span></div>
+        <div class="meter enemy-meter">
+          <label for="enemy-hp">守卫生命 <span id="enemy-hp-value"></span></label>
+          <progress id="enemy-hp"></progress>
+        </div>
+        <p id="intent"></p>
+        <div class="meter">
+          <label for="hp">生命 <span id="hp-value"></span></label>
+          <progress id="hp"></progress>
+        </div>
+        <div class="meter mana-meter">
+          <label for="mana">魔力 <span id="mana-value"></span></label>
+          <progress id="mana"></progress>
+        </div>
+        <dl class="stats">
+          <div><dt>能量</dt><dd id="energy"></dd></div>
+          <div><dt>格挡</dt><dd id="block"></dd></div>
+          <div><dt>元素记录</dt><dd id="element"></dd></div>
+        </dl>
+      </div>
+    </section>
+    <p id="message" class="message" role="status"></p>
+    <section aria-labelledby="spells-title">
+      <div class="controls-heading">
+        <h2 id="spells-title">手牌</h2>
+        <span>每张牌每回合可用一次</span>
+      </div>
+      <div id="hand" class="hand"></div>
+    </section>
+    <div class="actions">
+      <button id="restart" class="secondary" type="button">重开</button>
+      <button id="end-turn" class="primary" type="button">结束回合</button>
+    </div>
+    <details>
+      <summary>魔力与元素规则</summary>
+      <p>每回合恢复 4 魔力并重置至 3 能量。水＋土触发泥沼，水＋火施加虚弱，土＋火造成灼烧。元素可跨回合组合。</p>
+      <p>一号式每回合维持 6 魔力，二号式维持 3 魔力。费用在魔力恢复后扣除，魔力不足时卸甲。</p>
+    </details>
+  </main>
+</body>
+</html>

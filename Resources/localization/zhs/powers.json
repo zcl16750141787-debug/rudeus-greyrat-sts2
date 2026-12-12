@@ -1,0 +1,20 @@
+{
+  "RUDEUSGREYRAT-CHANTLESS_POWER.title": "无咏唱",
+  "RUDEUSGREYRAT-CHANTLESS_POWER.description": "手动打出元素魔术时少付 1 能量，最低为 0，并消耗 1 层。0 费元素魔术也会扣层。照常支付魔力。基础上限 5 层，研究可提高上限。",
+  "RUDEUSGREYRAT-MUD_POWER.title": "泥沼",
+  "RUDEUSGREYRAT-MUD_POWER.description": "攻击伤害降低 20%，行动获得的格挡减半。首领战中仅降低 10% 攻击伤害。持续到敌方回合结束。",
+  "RUDEUSGREYRAT-FROZEN_POWER.title": "冻结",
+  "RUDEUSGREYRAT-FROZEN_POWER.description": "造成的攻击伤害降低 25%，受到的攻击伤害提高 25%。首领战中的增减均为 10%。持续到敌方回合结束。",
+  "RUDEUSGREYRAT-CONDUCTIVE_POWER.title": "导电",
+  "RUDEUSGREYRAT-CONDUCTIVE_POWER.description": "下一次受到雷系魔术攻击时，该次伤害提高 50%，然后移除导电。",
+  "RUDEUSGREYRAT-SCORCH_POWER.title": "灼烧",
+  "RUDEUSGREYRAT-SCORCH_POWER.description": "回合开始时受到等同于灼烧层数的伤害，无视格挡。然后失去 1 层。",
+  "RUDEUSGREYRAT-SOAKED_POWER.title": "潮湿",
+  "RUDEUSGREYRAT-SOAKED_POWER.description": "回合开始时受到 2 点伤害，无视格挡，然后失去 1 层。雷光对潮湿目标造成额外伤害。",
+  "RUDEUSGREYRAT-FORESIGHT_POWER.title": "预知",
+  "RUDEUSGREYRAT-FORESIGHT_POWER.description": "敌人的攻击穿过格挡时，消耗 1 层，最多抵消 {Prevention} 点生命伤害。多段攻击逐段结算。",
+  "RUDEUSGREYRAT-HEAVY_ARMOR_POWER.title": "一号式魔导铠",
+  "RUDEUSGREYRAT-HEAVY_ARMOR_POWER.description": "每段攻击伤害 +{Attack}，格挡效果 +{Block}。每回合恢复后支付 {Upkeep} 魔力。魔力不足或装备另一形态时解除。",
+  "RUDEUSGREYRAT-LIGHT_ARMOR_POWER.title": "二号式魔导铠",
+  "RUDEUSGREYRAT-LIGHT_ARMOR_POWER.description": "每段攻击伤害 +{Attack}，格挡效果 +{Block}。每回合恢复后支付 {Upkeep} 魔力。魔力不足或装备另一形态时解除。"
+}

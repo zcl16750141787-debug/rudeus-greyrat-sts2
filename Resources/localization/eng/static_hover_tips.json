@@ -1,0 +1,21 @@
+{
+  "RUDEUSGREYRAT-MANA.title": "Mana",
+  "RUDEUSGREYRAT-MANA.description": "Spells can cost mana. Base recovery is 4 each turn. Keep any unspent mana.",
+  "RUDEUSGREYRAT-MANA.recovery": "+{Recovery} each turn",
+  "RUDEUSGREYRAT-MIXED_MAGIC.title": "Elemental Reactions",
+  "RUDEUSGREYRAT-MIXED_MAGIC.Water": "Pair Water with Earth for Mud, Fire for Weak, Ice for Frozen, or Lightning for Conductive. Either order works. Non-elemental cards keep the combination.",
+  "RUDEUSGREYRAT-MIXED_MAGIC.Earth": "Pair Earth with Water for Mud, or with Fire for 3 Scorch. Either order works. Non-elemental cards keep the combination.",
+  "RUDEUSGREYRAT-MIXED_MAGIC.Fire": "Pair Fire with Water for Weak, Wind for 5 damage to all enemies, or Earth for 3 Scorch. Either order works.",
+  "RUDEUSGREYRAT-MIXED_MAGIC.Wind": "Pair Wind with Fire for 5 damage to all enemies. Either order works. Non-elemental cards keep the combination.",
+  "RUDEUSGREYRAT-MIXED_MAGIC.Ice": "Pair Ice with Water for Frozen. Either order works. Non-elemental cards keep the combination.",
+  "RUDEUSGREYRAT-MIXED_MAGIC.Lightning": "Pair Lightning with Water for Conductive. Either order works. Non-elemental cards keep the combination.",
+  "RUDEUSGREYRAT-ARMOR.deactivation": "Not enough mana. Magic Armor deactivated.",
+  "RUDEUSGREYRAT-REFINED.title": "Refined Spell",
+  "RUDEUSGREYRAT-REFINED.description": "Refine a basic spell at a rest site to choose this variant and keep its upgrade and eligible enchantment.",
+  "RUDEUSGREYRAT-REACTION.Mud": "Elemental Reaction · Mud",
+  "RUDEUSGREYRAT-REACTION.Steam": "Elemental Reaction · Steam",
+  "RUDEUSGREYRAT-REACTION.Blast": "Elemental Reaction · Blast",
+  "RUDEUSGREYRAT-REACTION.Lava": "Elemental Reaction · Lava",
+  "RUDEUSGREYRAT-REACTION.Freeze": "Elemental Reaction · Freeze",
+  "RUDEUSGREYRAT-REACTION.Conduct": "Elemental Reaction · Conduct"
+}

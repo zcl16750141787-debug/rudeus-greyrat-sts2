@@ -1,0 +1,13 @@
+{
+  "OPTION_RUDEUSGREYRAT_STONE_CANNON_RESEARCH.name": "改良岩炮弹",
+  "OPTION_RUDEUSGREYRAT_STONE_CANNON_RESEARCH.description": "选择一张岩炮弹，改良为贯穿、爆裂或高速岩炮弹。每局限一次，保留升级。",
+  "OPTION_RUDEUSGREYRAT_SPELL_RESEARCH.name": "改良魔术",
+  "OPTION_RUDEUSGREYRAT_SPELL_RESEARCH.description": "选择一张水球术、岩炮弹或火球术进行改良。每种魔术每局限一次，保留升级。",
+  "OPTION_RUDEUSGREYRAT_RESEARCH_TREE.name": "魔术研究",
+  "OPTION_RUDEUSGREYRAT_RESEARCH_TREE.description": "用研究点解锁本局增益。当前有 {Points} 研究点。",
+  "RUDEUSGREYRAT_RESEARCH.Locked": "未解锁",
+  "RUDEUSGREYRAT_RESEARCH.Prerequisite": "缺少前置研究",
+  "RUDEUSGREYRAT_RESEARCH.NotEnough": "研究点不足",
+  "RUDEUSGREYRAT_RESEARCH.Available": "可解锁",
+  "RUDEUSGREYRAT_RESEARCH.Purchased": "已解锁"
+}

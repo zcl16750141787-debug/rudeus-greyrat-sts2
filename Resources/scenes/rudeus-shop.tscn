@@ -1,0 +1,11 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="CompressedTexture2D" path="res://RudeusGreyrat/art/rudeus-battle.ctex" id="1_body"]
+
+[node name="RudeusShop" type="Node2D"]
+
+[node name="RudeusShopVisuals" type="Sprite2D" parent="."]
+unique_name_in_owner = true
+scale = Vector2(0.20, 0.20)
+offset = Vector2(0, -752)
+texture = ExtResource("1_body")

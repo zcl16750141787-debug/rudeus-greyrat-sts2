@@ -1,0 +1,219 @@
+[gd_scene load_steps=14 format=3]
+
+[ext_resource type="CompressedTexture2D" path="res://RudeusGreyrat/art/rudeus-battle.ctex" id="1_body"]
+[ext_resource type="Script" path="res://RudeusGreyrat/scenes/rudeus-motion.gd" id="2_motion"]
+[ext_resource type="CompressedTexture2D" path="res://RudeusGreyrat/art/rudeus-battle-heavy-armor.ctex" id="3_heavy_armor"]
+[ext_resource type="CompressedTexture2D" path="res://RudeusGreyrat/art/rudeus-battle-light-armor.ctex" id="4_light_armor"]
+
+[sub_resource type="Animation" id="Animation_RESET"]
+resource_name = "RESET"
+length = 0.01
+tracks/0/type = "value"
+tracks/0/path = NodePath("Visuals:position")
+tracks/0/interp = 1
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath("Visuals:scale")
+tracks/1/interp = 1
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.24, 0.24)]
+}
+tracks/2/type = "value"
+tracks/2/path = NodePath("Visuals:self_modulate")
+tracks/2/interp = 1
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_Idle"]
+resource_name = "Idle"
+length = 2.8
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/path = NodePath("Visuals:scale")
+tracks/0/interp = 1
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.4, 2.8),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0.24, 0.24), Vector2(0.239, 0.244), Vector2(0.24, 0.24)]
+}
+
+[sub_resource type="Animation" id="Animation_Attack"]
+resource_name = "Attack"
+length = 0.32
+tracks/0/type = "value"
+tracks/0/path = NodePath("Visuals:position")
+tracks/0/interp = 1
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.07, 0.16, 0.32),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(-5, 0), Vector2(22, 0), Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_Cast"]
+resource_name = "Cast"
+length = 0.36
+tracks/0/type = "value"
+tracks/0/path = NodePath("Visuals:position")
+tracks/0/interp = 1
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.15, 0.36),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(4, 0), Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath("Visuals:self_modulate")
+tracks/1/interp = 1
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.16, 0.36),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(0.77, 1, 1, 1), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_Armor"]
+resource_name = "Armor"
+length = 0.42
+tracks/0/type = "value"
+tracks/0/path = NodePath("Visuals:scale")
+tracks/0/interp = 1
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.12, 0.21, 0.42),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0.24, 0.24), Vector2(0.235, 0.235), Vector2(0.25, 0.25), Vector2(0.24, 0.24)]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath("Visuals:self_modulate")
+tracks/1/interp = 1
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.42),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(0.78, 0.97, 1, 1), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_Hit"]
+resource_name = "Hit"
+length = 0.25
+tracks/0/type = "value"
+tracks/0/path = NodePath("Visuals:position")
+tracks/0/interp = 1
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.045, 0.25),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(-18, 2), Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath("Visuals:self_modulate")
+tracks/1/interp = 1
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.055, 0.25),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 0.68, 0.64, 1), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_Dead"]
+resource_name = "Dead"
+length = 0.42
+tracks/0/type = "value"
+tracks/0/path = NodePath("Visuals:position")
+tracks/0/interp = 1
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.42),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(-8, 20)]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath("Visuals:self_modulate")
+tracks/1/interp = 1
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.42),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(0.7, 0.85, 0.86, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_Revive"]
+resource_name = "Revive"
+length = 0.22
+tracks/0/type = "value"
+tracks/0/path = NodePath("Visuals:position")
+tracks/0/interp = 1
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.22),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(-8, 20), Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath("Visuals:self_modulate")
+tracks/1/interp = 1
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.22),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0.7, 0.85, 0.86, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_rudeus"]
+_data = {
+&"RESET": SubResource("Animation_RESET"),
+&"Idle": SubResource("Animation_Idle"),
+&"Attack": SubResource("Animation_Attack"),
+&"Cast": SubResource("Animation_Cast"),
+&"Armor": SubResource("Animation_Armor"),
+&"Hit": SubResource("Animation_Hit"),
+&"Dead": SubResource("Animation_Dead"),
+&"Revive": SubResource("Animation_Revive")
+}
+
+[node name="RudeusBattle" type="Node2D"]
+
+[node name="Visuals" type="Sprite2D" parent="."]
+unique_name_in_owner = true
+scale = Vector2(0.24, 0.24)
+texture = ExtResource("1_body")
+offset = Vector2(0, -752)
+
+[node name="Bounds" type="Control" parent="."]
+unique_name_in_owner = true
+offset_left = -103.0
+offset_top = -344.0
+offset_right = 102.0
+mouse_filter = 2
+
+[node name="CenterPos" type="Marker2D" parent="."]
+unique_name_in_owner = true
+position = Vector2(0, -172)
+
+[node name="IntentPos" type="Marker2D" parent="."]
+unique_name_in_owner = true
+position = Vector2(0, -377)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_rudeus")
+}
+autoplay = "Idle"
+script = ExtResource("2_motion")
+heavy_armor_texture = ExtResource("3_heavy_armor")
+heavy_armor_offset = Vector2(16, -1028)
+light_armor_texture = ExtResource("4_light_armor")

@@ -1,0 +1,4 @@
+.sts2-tools/
+bin/
+obj/
+.codex-attachments/

@@ -1,0 +1,8 @@
+[gd_resource type="AtlasTexture" load_steps=2 format=3]
+
+[ext_resource type="CompressedTexture2D" path="res://RudeusGreyrat/art/atlas-system-icons.ctex" id="1_atlas"]
+
+[resource]
+atlas = ExtResource("1_atlas")
+region = Rect2(0, 620, 314, 302)
+filter_clip = true

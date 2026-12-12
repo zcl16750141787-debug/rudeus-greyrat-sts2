@@ -1,0 +1,19 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="CompressedTexture2D" path="res://RudeusGreyrat/art/rudeus-battle.ctex" id="1_body"]
+
+[node name="RudeusRest" type="Node2D"]
+
+[node name="ControlRoot" type="Control" parent="."]
+mouse_filter = 2
+
+[node name="Visuals" type="Sprite2D" parent="ControlRoot"]
+scale = Vector2(0.20, 0.20)
+offset = Vector2(0, -752)
+texture = ExtResource("1_body")
+
+[node name="Hitbox" type="Control" parent="ControlRoot"]
+unique_name_in_owner = true
+offset_left = -96.0
+offset_top = -285.0
+offset_right = 93.0

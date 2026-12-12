@@ -1,0 +1,11 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="CompressedTexture2D" path="res://RudeusGreyrat/art/rudeus-portrait.ctex" id="1_portrait"]
+
+[node name="RudeusIcon" type="TextureRect"]
+offset_right = 54.0
+offset_bottom = 54.0
+mouse_filter = 2
+texture = ExtResource("1_portrait")
+expand_mode = 1
+stretch_mode = 5

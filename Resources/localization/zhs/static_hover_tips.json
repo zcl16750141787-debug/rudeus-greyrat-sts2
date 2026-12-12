@@ -1,0 +1,21 @@
+{
+  "RUDEUSGREYRAT-MANA.title": "魔力",
+  "RUDEUSGREYRAT-MANA.description": "施法需要支付魔力。基础每回合恢复 4 点，剩余魔力可以保留。",
+  "RUDEUSGREYRAT-MANA.recovery": "每回合 +{Recovery}",
+  "RUDEUSGREYRAT-MIXED_MAGIC.title": "元素混合",
+  "RUDEUSGREYRAT-MIXED_MAGIC.Water": "水＋土：泥沼。水＋火：虚弱。水＋冰：冻结。水＋雷：导电。顺序不限，非元素牌不打断组合。",
+  "RUDEUSGREYRAT-MIXED_MAGIC.Earth": "土＋水：泥沼。土＋火：3 层灼烧。顺序不限，非元素牌不打断组合。",
+  "RUDEUSGREYRAT-MIXED_MAGIC.Fire": "火＋水：虚弱。火＋风：全体 5 点伤害。火＋土：3 层灼烧。顺序不限。",
+  "RUDEUSGREYRAT-MIXED_MAGIC.Wind": "风＋火：对所有敌人造成 5 点伤害。顺序不限，非元素牌不打断组合。",
+  "RUDEUSGREYRAT-MIXED_MAGIC.Ice": "冰＋水：冻结。顺序不限，非元素牌不打断组合。",
+  "RUDEUSGREYRAT-MIXED_MAGIC.Lightning": "雷＋水：导电。顺序不限，非元素牌不打断组合。",
+  "RUDEUSGREYRAT-ARMOR.deactivation": "魔力不足，魔导铠解除。",
+  "RUDEUSGREYRAT-REFINED.title": "改良魔术",
+  "RUDEUSGREYRAT-REFINED.description": "营地改良将基础魔术转为此分支，保留升级与适用的附魔。",
+  "RUDEUSGREYRAT-REACTION.Mud": "元素混合·泥沼",
+  "RUDEUSGREYRAT-REACTION.Steam": "元素混合·蒸汽",
+  "RUDEUSGREYRAT-REACTION.Blast": "元素混合·爆风",
+  "RUDEUSGREYRAT-REACTION.Lava": "元素混合·熔岩",
+  "RUDEUSGREYRAT-REACTION.Freeze": "元素混合·冻结",
+  "RUDEUSGREYRAT-REACTION.Conduct": "元素混合·导电"
+}

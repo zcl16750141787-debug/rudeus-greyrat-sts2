@@ -1,0 +1,8 @@
+[gd_resource type="AtlasTexture" load_steps=2 format=3]
+
+[ext_resource type="CompressedTexture2D" path="res://RudeusGreyrat/art/atlas-control.ctex" id="1_atlas"]
+
+[resource]
+atlas = ExtResource("1_atlas")
+region = Rect2(490, 367, 469, 349)
+filter_clip = true
