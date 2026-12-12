@@ -74,8 +74,8 @@ public abstract class ElementalDamageOverTime(string icon) : ElementalDebuff(ico
     {
         if (!Owner.IsAlive || !participants.Contains(Owner) || Amount <= 0) return;
         Flash();
-        await CreatureCmd.Damage(new BlockingPlayerChoiceContext(), Owner, DamagePerTurn,
-            ValueProp.Unblockable | ValueProp.Unpowered, Applier, cardSource: null, cardPlay: null);
+        await CreatureCommandCompatibility.Damage(new BlockingPlayerChoiceContext(), [Owner], DamagePerTurn,
+            ValueProp.Unblockable | ValueProp.Unpowered, Applier, null, null);
         if (Owner.IsAlive) await PowerCmd.Decrement(this);
     }
 }

@@ -141,7 +141,8 @@ public abstract class CatalogCard : RudeusCard
             case EffectKind.Dexterity: await PowerCmd.Apply<DexterityPower>(context, caster, amount, caster, this); return;
             case EffectKind.Heal: await CreatureCmd.Heal(caster, amount); return;
             case EffectKind.LoseHp:
-                await CreatureCmd.Damage(context, caster, amount, ValueProp.Unblockable | ValueProp.Unpowered, this, play);
+                await CreatureCommandCompatibility.Damage(context, [caster], amount,
+                    ValueProp.Unblockable | ValueProp.Unpowered, caster, this, play);
                 return;
             case EffectKind.Doff:
                 if (caster.Powers.OfType<MagicArmorPower>().FirstOrDefault() is { } armor)

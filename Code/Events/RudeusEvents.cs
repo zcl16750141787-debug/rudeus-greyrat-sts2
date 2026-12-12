@@ -53,7 +53,8 @@ public abstract class RudeusEvent(int act, bool autoAdd = true) : CustomEventMod
     private void Finish(string page) => SetEventFinished(PageDescription(page));
 
     protected Task PayGold(int amount) => PlayerCmd.LoseGold(amount, Participant, GoldLossType.Spent);
-    protected Task PayMaxHp(int amount) => CreatureCmd.LoseMaxHp(new BlockingPlayerChoiceContext(), Participant.Creature, amount, false);
+    protected Task PayMaxHp(int amount) => CreatureCommandCompatibility.LoseMaxHp(
+        new BlockingPlayerChoiceContext(), Participant.Creature, amount);
 
     protected bool CanPayMaxHp(int amount) => Participant.Creature.MaxHp > amount;
     protected bool HasRelic<T>() where T : RelicModel => Participant.GetRelic<T>() is not null;

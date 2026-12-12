@@ -36,14 +36,21 @@ public sealed class ElementalReactions() : CustomSingletonModel(HookType.Combat)
     internal static SpellElement LastElement(Player player) => player.PlayerCombatState is { } combat
         ? PreviousSpell.Get(combat).Element : SpellElement.None;
 
-    public override async Task AfterCardPlayed(PlayerChoiceContext choiceContext, CardPlay cardPlay)
+    public override Task AfterCardPlayed(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         var player = cardPlay.Player;
         if (player.Character is not RudeusCharacter || player.PlayerCombatState is not { } combat
             || cardPlay.IsAutoPlay || !cardPlay.IsLastInSeries
             || cardPlay.Card is not RudeusCard { Element: not SpellElement.None } spell)
-            return;
+            return Task.CompletedTask;
 
+        return ResolveSpell(choiceContext, cardPlay, combat, spell);
+    }
+
+    private static async Task ResolveSpell(PlayerChoiceContext choiceContext, CardPlay cardPlay,
+        PlayerCombatState combat, RudeusCard spell)
+    {
+        var player = cardPlay.Player;
         var previous = PreviousSpell.Get(combat);
         var currentTarget = cardPlay.Target is { IsEnemy: true } enemy ? enemy : null;
         var caster = player.Creature;
@@ -68,7 +75,8 @@ public sealed class ElementalReactions() : CustomSingletonModel(HookType.Combat)
             var opponents = combatState.HittableEnemies;
             foreach (var opponent in opponents) RudeusVfx.Play(opponent, "blast");
             Announce(caster, reaction);
-            await CreatureCmd.Damage(choiceContext, opponents, catalysis ? 7 : 5, ValueProp.Unpowered, caster, spell, cardPlay);
+            await CreatureCommandCompatibility.Damage(choiceContext, opponents, catalysis ? 7 : 5,
+                ValueProp.Unpowered, caster, spell, cardPlay);
             player.GetRelic<CatalystPrism>()?.OnReaction();
             return;
         }
