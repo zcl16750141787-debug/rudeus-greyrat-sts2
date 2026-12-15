@@ -26,7 +26,6 @@ public sealed class Fireball() : RudeusCard(2, 3, CardType.Attack, TargetType.Al
         await DamageCmd.Attack(DynamicVars.Damage.BaseValue).FromCard(this, cardPlay)
             .TargetingAllOpponents(combat)
             .WithAttackerAnim("Cast", Owner.Character.CastAnimDelay)
-            .WithHitFx("vfx/vfx_attack_blunt")
             .Execute(choiceContext);
     }
 
@@ -72,11 +71,11 @@ public sealed class ManaFocus() : ManaRecoveryCard(1, 6)
 }
 
 [CustomID("RUDEUSGREYRAT-BASIC_HEALING")]
-public sealed class BasicHealing() : RudeusCard(1, 3, CardType.Skill, TargetType.Self)
+public sealed class BasicHealing() : RudeusCard(0, 3, CardType.Skill, TargetType.Self)
 {
     public override bool CanBeGeneratedInCombat => false;
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new HealVar(4)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new HealVar(5)];
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {

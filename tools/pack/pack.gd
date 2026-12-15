@@ -26,7 +26,8 @@ func add_directory(packer: PCKPacker, source: String, destination: String) -> Er
 	if directory == null:
 		return DirAccess.get_open_error()
 	for file in directory.get_files():
-		if file.get_extension() == "png":
+		# The third Blender sheet is retained in the art project, but no spell samples rows 16–23.
+		if file.get_extension() == "png" or file == "fx-batch01-2.ctex":
 			continue
 		var error := packer.add_file(destination.path_join(file), source.path_join(file))
 		if error != OK:

@@ -22,7 +22,7 @@ public sealed class Thundercloud() : RudeusCard(2, 5, CardType.Attack, TargetTyp
         if (CombatState is not { } combat) return;
         await DamageCmd.Attack(DynamicVars.Damage.BaseValue).FromCard(this, cardPlay)
             .TargetingAllOpponents(combat).WithAttackerAnim("Cast", Owner.Character.CastAnimDelay)
-            .WithHitFx("vfx/vfx_attack_blunt").Execute(choiceContext);
+            .Execute(choiceContext);
         await PowerCmd.Apply<SoakedPower>(choiceContext, combat.HittableEnemies, DynamicVars["SoakedPower"].IntValue,
             Owner.Creature, this);
     }
@@ -43,7 +43,8 @@ public sealed class Thunderbolt() : RudeusCard(2, 4, CardType.Attack, TargetType
         ArgumentNullException.ThrowIfNull(cardPlay.Target);
         var bonus = cardPlay.Target.HasPower<SoakedPower>() ? DynamicVars[Bonus].BaseValue : 0;
         await DamageCmd.Attack(DynamicVars.Damage.BaseValue + bonus).FromCard(this, cardPlay)
-            .Targeting(cardPlay.Target).WithHitFx("vfx/vfx_attack_blunt").Execute(choiceContext);
+            .Targeting(cardPlay.Target).WithAttackerAnim("Cast", Owner.Character.CastAnimDelay)
+            .Execute(choiceContext);
     }
 
     protected override void OnUpgrade() => DynamicVars.Damage.UpgradeValueBy(4);
@@ -66,7 +67,7 @@ public sealed class ExtremeStoneCannon() : RudeusCard(2, 5, CardType.Attack, Tar
         ArgumentNullException.ThrowIfNull(cardPlay.Target);
         var bonus = DynamicVars[Bonus].BaseValue * SpellResearch.CompletedCount(Owner);
         await DamageCmd.Attack(DynamicVars.Damage.BaseValue + bonus).FromCard(this, cardPlay)
-            .Targeting(cardPlay.Target).WithHitFx("vfx/vfx_attack_blunt").Execute(choiceContext);
+            .Targeting(cardPlay.Target).Execute(choiceContext);
     }
 
     protected override void OnUpgrade() => DynamicVars.Damage.UpgradeValueBy(4);

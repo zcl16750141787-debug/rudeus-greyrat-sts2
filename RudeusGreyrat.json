@@ -2,7 +2,7 @@
   "id": "RudeusGreyrat",
   "name": "Rudeus Greyrat",
   "description": "Independent character with a persistent mana reserve.",
-  "version": "1.0.1",
+  "version": "1.0.23",
   "has_pck": true,
   "has_dll": true,
   "affects_gameplay": true,

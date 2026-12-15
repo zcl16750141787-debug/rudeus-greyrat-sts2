@@ -36,6 +36,16 @@ public sealed class ElementalReactions() : CustomSingletonModel(HookType.Combat)
     internal static SpellElement LastElement(Player player) => player.PlayerCombatState is { } combat
         ? PreviousSpell.Get(combat).Element : SpellElement.None;
 
+    public override Task BeforeCardPlayed(CardPlay cardPlay)
+    {
+        if (cardPlay.Player.Character is RudeusCharacter)
+        {
+            RudeusVfx.PrepareCast(cardPlay.Player.Creature, cardPlay.Card as RudeusCard, cardPlay.Target,
+                cardPlay.Card.TargetType == TargetType.AllEnemies);
+        }
+        return Task.CompletedTask;
+    }
+
     public override Task AfterCardPlayed(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         var player = cardPlay.Player;
@@ -55,11 +65,14 @@ public sealed class ElementalReactions() : CustomSingletonModel(HookType.Combat)
         var currentTarget = cardPlay.Target is { IsEnemy: true } enemy ? enemy : null;
         var caster = player.Creature;
         if (caster.CombatState is not { } combatState) return;
-        var spellEffect = spell.Element.ToString().ToLowerInvariant();
-        if (spell.TargetType == TargetType.AllEnemies)
-            foreach (var opponent in combatState.HittableEnemies) RudeusVfx.Play(opponent, spellEffect);
-        else
-            RudeusVfx.Play(currentTarget ?? caster, spellEffect);
+        if (RudeusVfx.CardEffect(spell).Length == 0)
+        {
+            var spellEffect = spell.Element.ToString().ToLowerInvariant();
+            if (spell.TargetType == TargetType.AllEnemies)
+                foreach (var opponent in combatState.HittableEnemies) RudeusVfx.Play(opponent, spellEffect);
+            else
+                RudeusVfx.Play(currentTarget ?? caster, spellEffect);
+        }
 
         var reaction = Match(previous.Element, spell.Element);
         if (reaction == Reaction.None)

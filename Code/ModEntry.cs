@@ -1,5 +1,6 @@
 using HarmonyLib;
 using MegaCrit.Sts2.Core.Modding;
+using RudeusGreyrat.Patches;
 using RudeusGreyrat.Systems;
 
 namespace RudeusGreyrat;
@@ -13,6 +14,8 @@ public static class ModEntry
         SpellResearch.Initialize();
         ResearchProgress.Initialize();
         ForbiddenDiaryProgress.Initialize();
-        new Harmony("RudeusGreyrat").PatchAll(typeof(ModEntry).Assembly);
+        var harmony = new Harmony("RudeusGreyrat");
+        harmony.PatchAll(typeof(ModEntry).Assembly);
+        MobileManaCompatibility.Apply(harmony);
     }
 }

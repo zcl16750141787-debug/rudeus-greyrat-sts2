@@ -7,7 +7,7 @@ namespace RudeusGreyrat.Cards;
 [CustomID("RUDEUSGREYRAT-GRAVEL_BURST")]
 public sealed class GravelBurst() : CatalogCard(1, 2, CardType.Attack, TargetType.AnyEnemy, CardRarity.Common,
     SpellElement.Earth, [],
-        new SpellEffect(EffectKind.DoubleHit, 4, 1));
+        new SpellEffect(EffectKind.DoubleHit, 5, 1));
 
 [CustomID("RUDEUSGREYRAT-FAULT_LINE")]
 public sealed class FaultLine() : CatalogCard(2, 4, CardType.Attack, TargetType.AllEnemies, CardRarity.Uncommon,
@@ -19,6 +19,7 @@ public sealed class FaultLine() : CatalogCard(2, 4, CardType.Attack, TargetType.
 public sealed class AbrasiveShell() : CatalogCard(1, 2, CardType.Attack, TargetType.AnyEnemy, CardRarity.Common,
     SpellElement.Earth, [],
         new SpellEffect(EffectKind.Hit, 6, 2),
+        new SpellEffect(EffectKind.Vulnerable, 1, When: EffectRule.Unblocked),
         new SpellEffect(EffectKind.Vulnerable, 1, 1, EffectRule.Blocked));
 
 [CustomID("RUDEUSGREYRAT-CARVED_PROJECTILE")]

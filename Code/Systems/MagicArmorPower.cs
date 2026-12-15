@@ -14,7 +14,7 @@ using RudeusGreyrat.Relics;
 
 namespace RudeusGreyrat.Systems;
 
-public abstract class MagicArmorPower(string icon, int upkeep, int attack, int block) : CustomPowerModel
+public abstract class MagicArmorPower(string icon, int upkeep, int attack, int block, int equipBlock) : CustomPowerModel
 {
     private int servicedTurn;
     private bool switching;
@@ -23,6 +23,7 @@ public abstract class MagicArmorPower(string icon, int upkeep, int attack, int b
     public override PowerStackType StackType => PowerStackType.Single;
     public override string CustomPackedIconPath => $"res://RudeusGreyrat/ui/{icon}.tres";
     public override string CustomBigIconPath => CustomPackedIconPath;
+    internal int EquipBlock => equipBlock;
 
     internal int Upkeep(Player? player)
     {
@@ -62,6 +63,7 @@ public abstract class MagicArmorPower(string icon, int upkeep, int attack, int b
         SetBattlePortrait(Owner, icon);
         Flash();
         RudeusVfx.Play(Owner, icon);
+        await CreatureCmd.GainBlock(Owner, EquipBlock, ValueProp.Unpowered, null);
         if (Owner.Player is { } player && AdvancedResearchEffects.TakeFirst(player, ResearchNode.ArmorDeployment))
             await CreatureCmd.GainBlock(Owner, 3, ValueProp.Unpowered, null);
         if (switching) Owner.Player?.GetRelic<ArmorCoupler>()?.AfterSwitch();
@@ -77,7 +79,10 @@ public abstract class MagicArmorPower(string icon, int upkeep, int attack, int b
     {
         var animation = creature.GetCreatureNode()?.Visuals.GetNodeOrNull<AnimationPlayer>("AnimationPlayer");
         if (animation?.HasMethod("set_armor") == true)
+        {
+            RudeusVfx.SyncSound(animation.GetNodeOrNull<Node2D>("../RudeusRig"));
             animation.Call("set_armor", armor);
+        }
     }
 
     public override async Task AfterEnergyReset(Player player)
@@ -108,7 +113,7 @@ public abstract class MagicArmorPower(string icon, int upkeep, int attack, int b
 }
 
 [CustomID("RUDEUSGREYRAT-HEAVY_ARMOR_POWER")]
-public sealed class HeavyArmorPower() : MagicArmorPower("armor-heavy", upkeep: 6, attack: 4, block: 4);
+public sealed class HeavyArmorPower() : MagicArmorPower("armor-heavy", upkeep: 6, attack: 4, block: 4, equipBlock: 10);
 
 [CustomID("RUDEUSGREYRAT-LIGHT_ARMOR_POWER")]
-public sealed class LightArmorPower() : MagicArmorPower("armor-light", upkeep: 3, attack: 2, block: 2);
+public sealed class LightArmorPower() : MagicArmorPower("armor-light", upkeep: 3, attack: 2, block: 2, equipBlock: 5);

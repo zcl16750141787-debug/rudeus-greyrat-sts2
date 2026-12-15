@@ -1,6 +1,7 @@
-[gd_scene load_steps=14 format=3]
+[gd_scene load_steps=15 format=3]
 
 [ext_resource type="CompressedTexture2D" path="res://RudeusGreyrat/art/rudeus-battle.ctex" id="1_body"]
+[ext_resource type="Script" path="res://RudeusGreyrat/scenes/rudeus-rig.gd" id="5_rig"]
 [ext_resource type="Script" path="res://RudeusGreyrat/scenes/rudeus-motion.gd" id="2_motion"]
 [ext_resource type="CompressedTexture2D" path="res://RudeusGreyrat/art/rudeus-battle-heavy-armor.ctex" id="3_heavy_armor"]
 [ext_resource type="CompressedTexture2D" path="res://RudeusGreyrat/art/rudeus-battle-light-armor.ctex" id="4_light_armor"]
@@ -52,7 +53,7 @@ tracks/0/keys = {
 
 [sub_resource type="Animation" id="Animation_Attack"]
 resource_name = "Attack"
-length = 0.32
+length = 0.48
 tracks/0/type = "value"
 tracks/0/path = NodePath("Visuals:position")
 tracks/0/interp = 1
@@ -65,7 +66,7 @@ tracks/0/keys = {
 
 [sub_resource type="Animation" id="Animation_Cast"]
 resource_name = "Cast"
-length = 0.36
+length = 0.6
 tracks/0/type = "value"
 tracks/0/path = NodePath("Visuals:position")
 tracks/0/interp = 1
@@ -217,3 +218,8 @@ script = ExtResource("2_motion")
 heavy_armor_texture = ExtResource("3_heavy_armor")
 heavy_armor_offset = Vector2(16, -1028)
 light_armor_texture = ExtResource("4_light_armor")
+
+[node name="RudeusRig" type="Node2D" parent="."]
+visible = false
+scale = Vector2(0.24, 0.24)
+script = ExtResource("5_rig")

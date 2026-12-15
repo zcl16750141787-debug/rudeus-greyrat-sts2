@@ -9,6 +9,7 @@ using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Entities.Relics;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Powers;
 using MegaCrit.Sts2.Core.Saves.Runs;
@@ -97,6 +98,8 @@ public sealed class RoxyCharm() : RudeusRelic(RelicRarity.Rare)
 [CustomID("RUDEUSGREYRAT-DEMON_CONTINENT_MEMORY")]
 public sealed class DemonContinentMemory() : RudeusRelic(RelicRarity.Uncommon)
 {
+    protected override IEnumerable<IHoverTip> ExtraHoverTips => [.. base.ExtraHoverTips, HoverTipFactory.FromPower<ForesightPower>()];
+
     public override async Task AfterPlayerTurnStart(PlayerChoiceContext context, Player player)
     {
         if (player != Owner || player.PlayerCombatState is not { TurnNumber: 1 }) return;
@@ -153,7 +156,9 @@ public sealed class NanahoshiCircle() : OncePerBattleRelic(RelicRarity.Rare), IM
 
     public override Task AfterCardPlayed(PlayerChoiceContext context, CardPlay play)
     {
-        if (CastByOwner(play) && IsAdvanced(play.Card)) Take();
+        if (CastByOwner(play) && IsAdvanced(play.Card) && Take() && Owner.PlayerCombatState is { } combat)
+            foreach (var card in combat.Hand.Cards.Where(IsAdvanced))
+                card.InvokeEnergyCostChanged();
         return Task.CompletedTask;
     }
 }
@@ -161,6 +166,8 @@ public sealed class NanahoshiCircle() : OncePerBattleRelic(RelicRarity.Rare), IM
 [CustomID("RUDEUSGREYRAT-DRAGON_BRACELET")]
 public sealed class DragonBracelet() : RudeusRelic(RelicRarity.Rare)
 {
+    protected override IEnumerable<IHoverTip> ExtraHoverTips => [.. base.ExtraHoverTips, HoverTipFactory.FromPower<ChantlessPower>()];
+
     public override async Task AfterPlayerTurnStart(PlayerChoiceContext context, Player player)
     {
         if (player != Owner || player.PlayerCombatState is not { TurnNumber: 1 }) return;
@@ -205,6 +212,8 @@ public sealed class CatalystPrism() : OncePerBattleRelic(RelicRarity.Common)
 [CustomID("RUDEUSGREYRAT-MIRE_JAR")]
 public sealed class MireJar() : OncePerBattleRelic(RelicRarity.Uncommon)
 {
+    protected override IEnumerable<IHoverTip> ExtraHoverTips => [.. base.ExtraHoverTips, HoverTipFactory.FromPower<MudPower>()];
+
     internal async Task AfterMud(PlayerChoiceContext context, Creature target, CardModel source)
     {
         if (Take()) await PowerCmd.Apply<WeakPower>(context, target, 1, Owner.Creature, source);
@@ -214,6 +223,8 @@ public sealed class MireJar() : OncePerBattleRelic(RelicRarity.Uncommon)
 [CustomID("RUDEUSGREYRAT-FROST_LENS")]
 public sealed class FrostLens() : RudeusRelic(RelicRarity.Common)
 {
+    protected override IEnumerable<IHoverTip> ExtraHoverTips => [.. base.ExtraHoverTips, HoverTipFactory.FromPower<FrozenPower>()];
+
     public override decimal ModifyDamageAdditive(Creature? target, decimal amount, ValueProp props, Creature? dealer,
         CardModel? cardSource, CardPlay? play) => dealer == Owner.Creature && props.IsPoweredAttack()
         && target?.HasPower<FrozenPower>() == true ? 2 : 0;
@@ -222,6 +233,8 @@ public sealed class FrostLens() : RudeusRelic(RelicRarity.Common)
 [CustomID("RUDEUSGREYRAT-SECOND_SIGHT")]
 public sealed class SecondSight() : OncePerBattleRelic(RelicRarity.Uncommon)
 {
+    protected override IEnumerable<IHoverTip> ExtraHoverTips => [.. base.ExtraHoverTips, HoverTipFactory.FromPower<ForesightPower>()];
+
     internal async Task AfterConsumed()
     {
         if (Take()) await PlayerCmd.GainEnergy(1, Owner);
@@ -231,6 +244,8 @@ public sealed class SecondSight() : OncePerBattleRelic(RelicRarity.Uncommon)
 [CustomID("RUDEUSGREYRAT-SILENT_MANTLE")]
 public sealed class SilentMantle() : OncePerBattleRelic(RelicRarity.Common)
 {
+    protected override IEnumerable<IHoverTip> ExtraHoverTips => [.. base.ExtraHoverTips, HoverTipFactory.FromPower<ChantlessPower>()];
+
     public override async Task AfterCardPlayed(PlayerChoiceContext context, CardPlay play)
     {
         if (CastByOwner(play) && Owner.Creature.HasPower<ChantlessPower>() && Take())
@@ -241,6 +256,8 @@ public sealed class SilentMantle() : OncePerBattleRelic(RelicRarity.Common)
 [CustomID("RUDEUSGREYRAT-ARMOR_COUPLER")]
 public sealed class ArmorCoupler() : OncePerBattleRelic(RelicRarity.Common)
 {
+    protected override IEnumerable<IHoverTip> ExtraHoverTips => [.. base.ExtraHoverTips, RudeusTips.Armor];
+
     internal void AfterSwitch()
     {
         if (Take() && CustomResources<ManaResource>.TryGet(Owner.PlayerCombatState, out var mana)) mana.Restore(3);

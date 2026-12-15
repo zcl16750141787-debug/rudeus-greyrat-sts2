@@ -26,12 +26,13 @@ public sealed class PressureFront() : CatalogCard(1, 2, CardType.Attack, TargetT
 public sealed class WaterSpout() : CatalogCard(1, 2, CardType.Attack, TargetType.AnyEnemy, CardRarity.Common,
     SpellElement.Water, [],
         new SpellEffect(EffectKind.Hit, 8, 3),
-        new SpellEffect(EffectKind.Soaked, 1, 1));
+        new SpellEffect(EffectKind.Soaked, 1, 1),
+        new SpellEffect(EffectKind.Block, 3, 0, EffectRule.Soaked));
 
 [CustomID("RUDEUSGREYRAT-ARC_BRIDGE")]
 public sealed class ArcBridge() : CatalogCard(1, 2, CardType.Attack, TargetType.AnyEnemy, CardRarity.Uncommon,
     SpellElement.Lightning, [],
-        new SpellEffect(EffectKind.Hit, 7, 2),
+        new SpellEffect(EffectKind.DoubleHit, 4, 1),
         new SpellEffect(EffectKind.Conductive, 1, 0, EffectRule.Soaked));
 
 [CustomID("RUDEUSGREYRAT-ICE_RAMP")]
@@ -50,7 +51,7 @@ public sealed class ThermalTransfer() : CatalogCard(1, 2, CardType.Skill, Target
 public sealed class GaleRelay() : CatalogCard(0, 2, CardType.Skill, TargetType.Self, CardRarity.Uncommon,
     SpellElement.Wind, [CardKeyword.Exhaust],
         new SpellEffect(EffectKind.Draw, 1, 1),
-        new SpellEffect(EffectKind.Energy, 1, 0, EffectRule.Mixed));
+        new SpellEffect(EffectKind.Energy, 1));
 
 [CustomID("RUDEUSGREYRAT-STORM_MATRIX")]
 public sealed class StormMatrix() : CatalogCard(2, 5, CardType.Attack, TargetType.AllEnemies, CardRarity.Rare,

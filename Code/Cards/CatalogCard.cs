@@ -5,6 +5,7 @@ using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models.Powers;
 using MegaCrit.Sts2.Core.ValueProps;
@@ -20,7 +21,7 @@ internal enum EffectKind
 
 internal enum EffectRule
 {
-    Always, LowMana, HighMana, Refined, Mixed, Armored, Heavy, Light, Unarmored, Weak, Frozen, Blocked,
+    Always, LowMana, HighMana, Refined, Mixed, Armored, Heavy, Light, Unarmored, Weak, Frozen, Blocked, Unblocked,
     Soaked, Foresight, Chantless, NoChantless, FirstTurn
 }
 
@@ -59,6 +60,33 @@ public abstract class CatalogCard : RudeusCard
     public override bool CanBeGeneratedByModifiers => Rarity != CardRarity.Event;
 
     protected override IEnumerable<DynamicVar> CanonicalVars => effects.Select((effect, index) => effect.MakeVariable(index));
+    protected override bool ExplainsMana => base.ExplainsMana || effects.Any(effect => effect.Kind is EffectKind.Restore or EffectKind.Expand);
+    protected override bool ExplainsRefinement => base.ExplainsRefinement || effects.Any(effect => effect.When == EffectRule.Refined);
+
+    protected override IEnumerable<IHoverTip> ExtraHoverTips
+    {
+        get
+        {
+            if (effects.Any(effect => effect.Kind == EffectKind.Mud))
+                yield return HoverTipFactory.FromPower<MudPower>();
+            if (effects.Any(effect => effect.Kind == EffectKind.Frozen || effect.When == EffectRule.Frozen))
+                yield return HoverTipFactory.FromPower<FrozenPower>();
+            if (effects.Any(effect => effect.Kind == EffectKind.Conductive))
+                yield return HoverTipFactory.FromPower<ConductivePower>();
+            if (effects.Any(effect => effect.Kind == EffectKind.Scorch))
+                yield return HoverTipFactory.FromPower<ScorchPower>();
+            if (effects.Any(effect => effect.Kind == EffectKind.Soaked || effect.When == EffectRule.Soaked))
+                yield return HoverTipFactory.FromPower<SoakedPower>();
+            if (effects.Any(effect => effect.Kind is EffectKind.Foresight or EffectKind.SpendForesight || effect.When == EffectRule.Foresight))
+                yield return HoverTipFactory.FromPower<ForesightPower>();
+            if (effects.Any(effect => effect.Kind == EffectKind.Chantless || effect.When is EffectRule.Chantless or EffectRule.NoChantless))
+                yield return HoverTipFactory.FromPower<ChantlessPower>();
+            if (effects.Any(effect => effect.Kind == EffectKind.Doff || effect.When is EffectRule.Armored or EffectRule.Unarmored or EffectRule.Heavy or EffectRule.Light))
+                yield return RudeusTips.Armor;
+            foreach (var tip in base.ExtraHoverTips)
+                yield return tip;
+        }
+    }
 
     protected override void OnUpgrade()
     {
@@ -70,7 +98,25 @@ public abstract class CatalogCard : RudeusCard
     {
         if (CombatState is not { } combat) return;
         CustomResources<ManaResource>.TryGet(Owner.PlayerCombatState, out var mana);
+        if (this is BogSpread or DenseFog)
+            await CreatureCmd.TriggerAnim(Owner.Creature, "Cast", Owner.Character.CastAnimDelay);
         var eligible = effects.Select(effect => MeetsRule(effect.When, play.Target, mana)).ToArray();
+        // Keep the visuals on the same pre-play conditions as the spell effects.
+        if (this is SeverTheChant && eligible[1] || eligible[^1] && this is (FragmentHarvest or RockDeflector or DragDown
+            or Floodgate or ManaPulse or ManaRicochet or OverflowGuard or EmergencyReserve
+            or BreathBetween or CadenceBlade or UnspokenSurge
+            or VisionsAfterimage or EyeGuard or CapacityTrial or ReserveTheWord
+            or TimeReversal or OpenSequence or ChooseTheOpening or TrajectoryStudy
+            or ArmorBrace or TunedServo or SealJoints or ManualVent or FieldHarness))
+            RudeusVfx.PrepareCast(Owner.Creature, this, play.Target, TargetType == TargetType.AllEnemies, enhanced: true);
+        if (this is WaterCurtain or IceRamp or SiltBinding or ColdSnap or ThermalTransfer or GaleRelay
+            or OverflowGuard or ManaWell or EmergencyReserve or QuietOpening or BreathBetween
+            or VisionsAfterimage or Anticipate or EyeGuard or CapacityTrial or SilentLesson or ReserveTheWord
+            or TimeReversal or ReverseFate or FutureKnowledge or OpenSequence or ChooseTheOpening
+            or BloodToMana or ForbiddenMana or SeverTheChant or TrajectoryStudy or EndlessResearch
+            or ArmorBrace or TunedServo or SealJoints or ManualVent or FieldHarness
+            || (this is DragDown && !eligible[1]))
+            await CreatureCmd.TriggerAnim(Owner.Creature, "Cast", Owner.Character.CastAnimDelay);
         for (var index = 0; index < effects.Length; index++)
         {
             if (!eligible[index]) continue;
@@ -99,6 +145,7 @@ public abstract class CatalogCard : RudeusCard
             EffectRule.Weak => target?.HasPower<WeakPower>() == true,
             EffectRule.Frozen => target?.HasPower<FrozenPower>() == true,
             EffectRule.Blocked => target is { Block: > 0 },
+            EffectRule.Unblocked => target is { Block: <= 0 },
             EffectRule.Soaked => target?.HasPower<SoakedPower>() == true,
             EffectRule.Foresight => caster.HasPower<ForesightPower>(),
             EffectRule.Chantless => caster.HasPower<ChantlessPower>(),
@@ -111,7 +158,11 @@ public abstract class CatalogCard : RudeusCard
     private async Task Attack(PlayerChoiceContext context, CardPlay play, ICombatState combat, EffectKind kind, DamageVar damage)
     {
         if (TargetType != TargetType.AllEnemies && play.Target is not { IsHittable: true }) return;
-        var attack = DamageCmd.Attack(damage.BaseValue).FromCard(this, play).WithHitFx("vfx/vfx_attack_blunt");
+        if (this is (CarvedProjectile or ThreadTheNeedle) && kind == EffectKind.Pierce
+            || this is TungstenDrive && kind == EffectKind.DoubleHit)
+            RudeusVfx.PrepareCast(Owner.Creature, this, play.Target, false, enhanced: true);
+        var attack = DamageCmd.Attack(damage.BaseValue).FromCard(this, play);
+        if (RudeusVfx.CardEffect(this).Length == 0) attack.WithHitFx("vfx/vfx_attack_blunt");
         if (kind == EffectKind.DoubleHit) attack.WithHitCount(2);
         if (kind == EffectKind.Pierce) attack.WithValueProp(damage.Props);
         if (TargetType == TargetType.AllEnemies)

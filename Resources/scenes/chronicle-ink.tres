@@ -1,0 +1,14 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3]
+
+[sub_resource type="Shader" id="cutout"]
+code = "shader_type canvas_item;
+varying vec4 tint;
+void vertex() { tint = COLOR; }
+void fragment() {
+    vec4 ink = texture(TEXTURE, UV);
+    ink.a *= smoothstep(0.16, 0.50, ink.a);
+    COLOR = ink * tint;
+}"
+
+[resource]
+shader = SubResource("cutout")

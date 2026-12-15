@@ -40,7 +40,8 @@ internal static class ManaHud
 
     private static NAdditionalResourceDisplay Create(Player player, ManaResource mana)
     {
-        var display = new NAdditionalResourceDisplay(player, mana) { Size = new Vector2(146, 58) };
+        const int panelWidth = 174;
+        var display = new NAdditionalResourceDisplay(player, mana) { Size = new Vector2(panelWidth, 103) };
         var style = new StyleBoxFlat { BgColor = new Color("152c35ed"), BorderColor = new Color("60c3ce") };
         style.SetBorderWidthAll(2);
         style.SetCornerRadiusAll(10);
@@ -64,22 +65,30 @@ internal static class ManaHud
         var count = display.GetNode<MegaRichTextLabel>("CountLabel");
         count.OffsetLeft = 47;
         count.OffsetRight = -8;
-        count.OffsetBottom = -19;
+        count.OffsetBottom = -64;
         count.AddThemeFontSizeOverrideAll(27);
         count.AddThemeConstantOverride("outline_size", 5);
         count.AddThemeConstantOverride("shadow_offset_x", 1);
         count.AddThemeConstantOverride("shadow_offset_y", 1);
 
-        var recovery = new Label
+        Label AddStatusLine(string name, int top, Color color)
         {
-            Name = "RecoveryLabel",
-            Position = new Vector2(5, 35), Size = new Vector2(136, 19),
-            HorizontalAlignment = HorizontalAlignment.Center,
-            MouseFilter = Control.MouseFilterEnum.Ignore
-        };
-        recovery.AddThemeColorOverride("font_color", new Color("a4e1de"));
-        recovery.AddThemeFontSizeOverride("font_size", 14);
-        display.AddChild(recovery);
+            var label = new Label
+            {
+                Name = name,
+                Position = new Vector2(6, top), Size = new Vector2(panelWidth - 12, 22),
+                HorizontalAlignment = HorizontalAlignment.Center,
+                MouseFilter = Control.MouseFilterEnum.Ignore
+            };
+            label.AddThemeColorOverride("font_color", color);
+            label.AddThemeFontSizeOverride("font_size", 17);
+            display.AddChild(label);
+            return label;
+        }
+
+        var recovery = AddStatusLine("RecoveryLabel", 33, new Color("a4e1de"));
+        var upkeep = AddStatusLine("ArmorUpkeepLabel", 55, new Color("f5d3a2"));
+        var element = AddStatusLine("LastElementLabel", 77, new Color("d9e6fb"));
         void RefreshRecovery()
         {
             var text = new LocString("static_hover_tips", "RUDEUSGREYRAT-MANA.recovery");
@@ -88,6 +97,34 @@ internal static class ManaHud
         }
         display.DisplayAmountChanged += (_, _) => RefreshRecovery();
         RefreshRecovery();
+
+        (MagicArmorPower? Armor, int Upkeep, SpellElement Element)? last = null;
+        void RefreshStatus()
+        {
+            var armor = player.Creature.Powers.OfType<MagicArmorPower>().FirstOrDefault();
+            var next = (Armor: armor, Upkeep: armor?.Upkeep(player) ?? 0, Element: ElementalReactions.LastElement(player));
+            if (last == next) return;
+            last = next;
+
+            var armorText = new LocString("static_hover_tips", armor switch
+            {
+                HeavyArmorPower => "RUDEUSGREYRAT-HUD.heavy_upkeep",
+                LightArmorPower => "RUDEUSGREYRAT-HUD.light_upkeep",
+                _ => "RUDEUSGREYRAT-HUD.no_armor"
+            });
+            if (armor is not null) armorText.Add("Upkeep", next.Upkeep);
+            upkeep.Text = armorText.GetFormattedText();
+
+            var elementText = new LocString("static_hover_tips", "RUDEUSGREYRAT-HUD.element");
+            elementText.Add("Element", new LocString("static_hover_tips", $"RUDEUSGREYRAT-ELEMENT.{next.Element}").GetFormattedText());
+            element.Text = elementText.GetFormattedText();
+        }
+
+        // Follow the current combat state even when an armor is removed outside its own turn hook.
+        var refresh = new Godot.Timer { WaitTime = 0.1, Autostart = true };
+        refresh.Timeout += RefreshStatus;
+        display.AddChild(refresh);
+        RefreshStatus();
         return display;
     }
 }

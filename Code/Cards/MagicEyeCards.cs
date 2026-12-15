@@ -13,7 +13,7 @@ namespace RudeusGreyrat.Cards;
 public sealed class ForesightEye() : RudeusCard(1, 3, CardType.Skill, TargetType.Self, CardRarity.Uncommon)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<ForesightPower>(2)];
-    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<ForesightPower>()];
+    protected override IEnumerable<IHoverTip> ExtraHoverTips => [.. base.ExtraHoverTips, HoverTipFactory.FromPower<ForesightPower>()];
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
@@ -31,7 +31,7 @@ public sealed class ForesightCounter() : RudeusCard(1, 2, CardType.Attack, Targe
     private const string Bonus = "ForesightBonus";
     protected override IEnumerable<DynamicVar> CanonicalVars =>
         [new DamageVar(7, ValueProp.Move), new DynamicVar(Bonus, 6)];
-    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<ForesightPower>()];
+    protected override IEnumerable<IHoverTip> ExtraHoverTips => [.. base.ExtraHoverTips, HoverTipFactory.FromPower<ForesightPower>()];
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
@@ -40,10 +40,10 @@ public sealed class ForesightCounter() : RudeusCard(1, 2, CardType.Attack, Targe
         if (Owner.Creature.GetPower<ForesightPower>() is { Amount: > 0 } foresight)
         {
             damage += DynamicVars[Bonus].BaseValue;
+            RudeusVfx.PrepareCast(Owner.Creature, this, cardPlay.Target, false, enhanced: true);
             await foresight.Consume();
         }
-        await DamageCmd.Attack(damage).FromCard(this, cardPlay).Targeting(cardPlay.Target)
-            .WithHitFx("vfx/vfx_attack_blunt").Execute(choiceContext);
+        await DamageCmd.Attack(damage).FromCard(this, cardPlay).Targeting(cardPlay.Target).Execute(choiceContext);
     }
 
     protected override void OnUpgrade() => DynamicVars.Damage.UpgradeValueBy(3);

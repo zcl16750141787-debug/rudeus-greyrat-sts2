@@ -2,6 +2,7 @@ using BaseLib.Abstracts;
 using BaseLib.Utils;
 using BaseLib.Utils.Attributes;
 using MegaCrit.Sts2.Core.Entities.Cards;
+using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization;
 using RudeusGreyrat.Characters;
 using RudeusGreyrat.Systems;
@@ -13,6 +14,19 @@ public abstract class ResearchNodeCard()
     : CustomCardModel(-1, CardType.Skill, CardRarity.Token, TargetType.None, showInCardLibrary: false)
 {
     internal abstract ResearchNode Node { get; }
+    protected override IEnumerable<IHoverTip> ExtraHoverTips => Node switch
+    {
+        ResearchNode.MireControl => [.. base.ExtraHoverTips, HoverTipFactory.FromPower<MudPower>()],
+        ResearchNode.Cryometry => [.. base.ExtraHoverTips, HoverTipFactory.FromPower<FrozenPower>()],
+        ResearchNode.MagicEye or ResearchNode.FutureSight or ResearchNode.EyeCycle =>
+            [.. base.ExtraHoverTips, HoverTipFactory.FromPower<ForesightPower>()],
+        ResearchNode.Chantless or ResearchNode.SilentReserve or ResearchNode.SilentRecovery =>
+            [.. base.ExtraHoverTips, HoverTipFactory.FromPower<ChantlessPower>()],
+        ResearchNode.Armor or ResearchNode.ArmorPlating or ResearchNode.ArmorDeployment =>
+            [.. base.ExtraHoverTips, RudeusTips.Armor],
+        ResearchNode.ArtilleryStudy or ResearchNode.PenetrationStudy => [.. base.ExtraHoverTips, RudeusTips.Refinement],
+        _ => base.ExtraHoverTips
+    };
     public override string CustomPortraitPath => "res://RudeusGreyrat/art/" + (Node switch
     {
         ResearchNode.Capacity or ResearchNode.Recovery or ResearchNode.ArcaneReserve

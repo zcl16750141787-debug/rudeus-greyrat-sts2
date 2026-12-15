@@ -34,7 +34,8 @@ public sealed class RudeusCharacter : PlaceholderCharacterModel
 
     public override IEnumerable<CardModel> StartingDeck => [
         ..Enumerable.Repeat(ModelDb.Card<WaterBall>(), 4),
-        ..Enumerable.Repeat(ModelDb.Card<EarthWall>(), 4),
+        ..Enumerable.Repeat(ModelDb.Card<EarthWall>(), 3),
+        ModelDb.Card<GravelBurst>(),
         ModelDb.Card<StoneCannon>(),
         ModelDb.Card<ManaCirculation>(),
     ];

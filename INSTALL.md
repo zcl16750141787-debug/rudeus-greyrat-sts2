@@ -4,7 +4,7 @@
 
 1. 退出游戏。打开 Steam 库中的《杀戮尖塔 2》，选择「管理」中的「浏览本地文件」。
 2. 从 [BaseLib v3.4.8](https://github.com/Alchyr/BaseLib-StS2/releases/tag/v3.4.8) 下载依赖，按依赖包的结构把 `BaseLib` 和 `BaseLibCompatibilityHelper` 放入游戏目录下的 `mods`。首次安装可自行新建 `mods`。
-3. 从 [v1.0.0 发布页](https://github.com/zcl16750141787-debug/rudeus-greyrat-sts2/releases/tag/v1.0.0) 下载 `RudeusGreyrat-v1.0.0-windows.zip`，把解压得到的 `RudeusGreyrat` 放入同一个 `mods` 目录。
+3. 从 [v1.0.23 发布页](https://github.com/zcl16750141787-debug/rudeus-greyrat-sts2/releases/tag/v1.0.23) 下载 `RudeusGreyrat-v1.0.23-windows.zip`，把解压得到的 `RudeusGreyrat` 放入同一个 `mods` 目录。
 4. 启动游戏并确认加载模组。在角色选择界面选择「鲁迪乌斯·格雷拉特」开始游戏。
 
 ```text

@@ -13,11 +13,15 @@ public abstract class MagicArmorCard<TArmor>(int energy, int mana, CardRarity ra
     : RudeusCard(energy, mana, CardType.Power, TargetType.Self, rarity)
     where TArmor : MagicArmorPower
 {
-    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<TArmor>()];
+    protected override IEnumerable<IHoverTip> ExtraHoverTips => [.. base.ExtraHoverTips, HoverTipFactory.FromPower<TArmor>()];
     protected override bool IsPlayable => !IsMutable || Owner?.Creature.GetPower<TArmor>() is null;
 
     protected override void AddExtraArgsToDescription(LocString description)
-        => description.Add("Upkeep", ModelDb.Power<TArmor>().Upkeep(IsMutable ? Owner : null));
+    {
+        var armor = ModelDb.Power<TArmor>();
+        description.Add("Upkeep", armor.Upkeep(IsMutable ? Owner : null));
+        description.Add("EquipBlock", armor.EquipBlock);
+    }
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {

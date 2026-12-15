@@ -31,6 +31,7 @@ public sealed class DisruptMagic() : RudeusCard(1, 3, CardType.Skill, TargetType
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         if (cardPlay.Target is not { IsHittable: true } target) return;
+        await CreatureCmd.TriggerAnim(Owner.Creature, "Cast", Owner.Character.CastAnimDelay);
         var roomType = target.CombatState?.Encounter?.RoomType;
         var nextMove = target.Monster?.NextMove;
         if (roomType == RoomType.Monster && nextMove is not null && nextMove.Id != "STUNNED"
